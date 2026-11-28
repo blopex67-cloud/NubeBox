@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <meta name="description" content="NubeBox: organiza y descarga archivos desde tu navegador.">
+  <title>NubeBox — tus archivos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="NubeBox inicio">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.2 23.7h14a5.2 5.2 0 0 0 .5-10.4A8.1 8.1 0 0 0 8.2 12a5.9 5.9 0 0 0 1 11.7Z"/><path d="M16 12.8v10m-4-4 4 4 4-4"/></svg></span>
+        <span>Nube<span class="brand-blue">Box</span></span>
+      </a>
+      <nav class="side-nav" aria-label="Principal">
+        <a class="nav-link active" href="#mis-archivos"><span class="nav-ico">▦</span> Mis archivos</a>
+        <a class="nav-link" href="#recientes" data-filter="recent"><span class="nav-ico">◷</span> Recientes</a>
+        <button class="nav-link" id="favoritesLink" type="button"><span class="nav-ico">☆</span> Favoritos</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <div class="storage-head"><span>Almacenamiento local</span><span class="storage-dot"></span></div>
+          <div class="storage-track"><span id="storageFill"></span></div>
+          <p id="storageText">Calculando espacio…</p>
+          <small>Solo en este navegador</small>
+        </div>
+        <div class="profile"><span class="profile-avatar">NB</span><span><b>Mi espacio</b><small>Cuenta local</small></span><span class="profile-menu">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main" id="inicio">
+      <header class="topbar">
+        <button class="mobile-brand" aria-label="NubeBox"><span class="brand-mark small"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.2 23.7h14a5.2 5.2 0 0 0 .5-10.4A8.1 8.1 0 0 0 8.2 12a5.9 5.9 0 0 0 1 11.7Z"/><path d="M16 12.8v10m-4-4 4 4 4-4"/></svg></span>Nube<span class="brand-blue">Box</span></button>
+        <div class="breadcrumbs"><span>Mi espacio</span><span class="crumb-divider">/</span><b>Mis archivos</b></div>
+        <div class="top-actions"><button class="icon-button" id="helpButton" aria-label="Información" title="Información">?</button><span class="top-avatar">NB</span></div>
+      </header>
+
+      <section class="content" id="mis-archivos">
+        <div class="welcome-row">
+          <div><p class="eyebrow">TU ESPACIO PERSONAL</p><h1>Mis archivos</h1><p class="subtitle">Guarda y organiza tus archivos en este dispositivo.</p></div>
+          <button class="primary-button" id="uploadTop"><span class="plus">＋</span> Subir archivos</button>
+        </div>
+
+        <div class="notice" role="note"><span class="notice-icon">ⓘ</span><p><b>Importante:</b> esta versión guarda los archivos en el almacenamiento de tu navegador. No crea enlaces públicos ni sincroniza entre dispositivos.</p><button class="notice-close" id="dismissNotice" aria-label="Cerrar aviso">×</button></div>
+
+        <section class="upload-zone" id="dropZone" tabindex="0" aria-label="Zona para subir archivos">
+          <div class="upload-visual"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 47h29a11 11 0 0 0 1-22A16 16 0 0 0 19 23 12 12 0 0 0 18 47Z"/><path d="M32 42V27m-7 7 7-7 7 7"/></svg></div>
+          <h2>Arrastra tus archivos aquí</h2><p>o selecciona archivos desde tu dispositivo</p>
+          <button class="outline-button" id="chooseFiles" type="button">Elegir archivos</button>
+          <small>Los archivos permanecen en este navegador</small>
+          <input id="fileInput" type="file" multiple hidden>
+        </section>
+
+        <div class="section-heading"><div><h2>Todos los archivos <span class="count-pill" id="fileCount">0</span></h2><p>Administra los archivos guardados localmente</p></div></div>
+
+        <div class="toolbar">
+          <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Buscar archivos..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <div class="toolbar-actions"><button class="filter-button" id="typeFilter" type="button"><span>☷</span> Tipo <span class="chevron">⌄</span></button><select id="sortSelect" aria-label="Ordenar archivos"><option value="newest">Más recientes</option><option value="oldest">Más antiguos</option><option value="name">Nombre A–Z</option><option value="size">Tamaño</option></select><button class="view-button selected" aria-label="Vista de lista">☰</button></div>
+        </div>
+        <div class="type-menu" id="typeMenu" hidden><button data-type="all">Todos</button><button data-type="image">Imágenes</button><button data-type="document">Documentos</button><button data-type="video">Videos</button><button data-type="other">Otros</button></div>
+
+        <div class="file-list" id="fileList">
+          <div class="list-head"><span>Nombre</span><span>Tamaño</span><span>Fecha añadida</span><span></span></div>
+          <div class="empty-state" id="emptyState"><div class="empty-art"><span>▧</span><i>＋</i></div><h3>Aún no tienes archivos</h3><p>Sube el primero y lo verás aparecer aquí.</p><button class="text-button" id="emptyUpload">＋ Subir un archivo</button></div>
+          <div id="fileRows"></div>
+        </div>
+        <footer class="page-footer"><span>© 2026 NubeBox</span><span>Prototipo de almacenamiento local</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="infoDialog"><div class="dialog-head"><h2>Acerca de NubeBox</h2><button id="closeDialog" aria-label="Cerrar">×</button></div><p>NubeBox es un prototipo inspirado en servicios para compartir archivos. Esta versión funciona sin cuenta y almacena los archivos dentro de este navegador.</p><p><b>Nota:</b> si borras los datos del navegador, puedes perder los archivos. Los enlaces compartibles y el almacenamiento en la nube requieren conectar un servicio backend.</p><button class="primary-button dialog-ok" id="dialogOk">Entendido</button></dialog>
+</body>
+</html>
